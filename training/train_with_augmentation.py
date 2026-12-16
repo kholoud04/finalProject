@@ -16,17 +16,19 @@ end = time.perf_counter()
 print("Training Time:", (end - start) / 60, "minutes")
 
 
-# model = YOLO("runs/detect/E2_YOLOv8n-3/weights/best.pt")
-# metrics = model.val(data="datasets/data.yaml", imgsz=640, batch=8, workers=0, device=0, conf=0.001, iou=0.7)
-# print("Precision:", metrics.box.mp)
-# print("Recall:", metrics.box.mr)
-# print("F1:", metrics.box.f1.mean())
-# print("mAP@50:", metrics.box.map50)
-# print("mAP@50-95:", metrics.box.map)
-# print("Latency:", metrics.speed["inference"])
-# for i, cls_id in enumerate(metrics.box.ap_class_index):
-#     print(model.names[int(cls_id)], metrics.box.ap[i])
+model = YOLO("runs/detect/E3_1_YOLOv8n1-2/weights/best.pt")
 
+metrics = model.val(data="datasets/data.yaml", imgsz=640, batch=8, workers=0, device=0, conf=0.001, iou=0.7)
+
+print("Precision:", metrics.box.mp)
+print("Recall:", metrics.box.mr)
+print("F1:", metrics.box.f1.mean())
+print("mAP@50:", metrics.box.map50)
+print("mAP@50-95:", metrics.box.map)
+print("Latency:", metrics.speed["inference"])
+
+for i, cls_id in enumerate(metrics.box.ap_class_index):
+    print(model.names[int(cls_id)], metrics.box.ap[i])
 
 print("================================================================")
 
@@ -47,15 +49,18 @@ print("Training Time:", (end - start) / 60, "minutes")
 
 
 
-# model = YOLO("runs/detect/E2_YOLO26n/weights/best.pt")
-# metrics = model.val(data="datasets/data.yaml", imgsz=640, batch=8, workers=0, device=0, conf=0.001, iou=0.7)
-# print("Precision:", metrics.box.mp)
-# print("Recall:", metrics.box.mr)
-# print("F1:", metrics.box.f1.mean())
-# print("mAP@50:", metrics.box.map50)
-# print("mAP@50-95:", metrics.box.map)
-# print("Latency:", metrics.speed["inference"])
-# for i, cls_id in enumerate(metrics.box.ap_class_index):
-#     print(model.names[int(cls_id)], metrics.box.ap[i])
+print("==========================================")
 
+model = YOLO("runs/detect/E3_1_YOLO26n-2/weights/best.pt")
 
+metrics = model.val(data="datasets/data.yaml", imgsz=640, batch=8, workers=0, device=0, conf=0.001, iou=0.7)
+
+print("Precision:", metrics.box.mp)
+print("Recall:", metrics.box.mr)
+print("F1:", metrics.box.f1.mean())
+print("mAP@50:", metrics.box.map50)
+print("mAP@50-95:", metrics.box.map)
+print("Latency:", metrics.speed["inference"])
+
+for i, cls_id in enumerate(metrics.box.ap_class_index):
+    print(model.names[int(cls_id)], metrics.box.ap[i])

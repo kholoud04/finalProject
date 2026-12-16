@@ -1,0 +1,12 @@
+names:
+  0: person
+  1: car
+  2: truck
+  3: bus
+  4: motorcycle
+  5: bicycle
+nc: 6
+path: /mnt/d/marsProjectAI/finalProject/datasets/targeted
+test: /mnt/d/marsProjectAI/finalProject/datasets/processed/images/test
+train: images/train
+val: /mnt/d/marsProjectAI/finalProject/datasets/processed/images/val
