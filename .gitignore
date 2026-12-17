@@ -225,3 +225,7 @@ __marimo__/
 
 datasets/raw/
 datasets/processed/
+/datasets/VisDrone2019-MOT-val/
+/datasets/visdrone_video.mp4
+/outputs/*.mp4
+/runs/detect/outputs/
