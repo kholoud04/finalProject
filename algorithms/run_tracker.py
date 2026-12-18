@@ -8,11 +8,7 @@ import time
 model = YOLO("yolo26n.pt")
 
 
-tracker = CustomSORT(
-    max_age=30,
-    min_hits=3,
-    iou_threshold=0.3
-)
+tracker = CustomSORT(max_age=30, min_hits=3, iou_threshold=0.3)
 
 video_path = "datasets/visdrone_video.mp4"
 

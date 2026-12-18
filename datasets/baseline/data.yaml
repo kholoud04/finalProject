@@ -81,5 +81,6 @@ names:
   79: toothbrush
 nc: 80
 path: /mnt/d/marsProjectAI/finalProject/datasets/baseline
-train: null
+test: images/test
+train: images/train
 val: images/val
