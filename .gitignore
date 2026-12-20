@@ -229,3 +229,4 @@ datasets/processed/
 /datasets/visdrone_video.mp4
 /outputs/*.mp4
 /runs/detect/outputs/
+/outputs/run_*/

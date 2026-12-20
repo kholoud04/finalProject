@@ -264,7 +264,12 @@ try:
         
         if writer is not None:
             writer.write(frame)
-
+####
+         # نحفظ آخر صورة للعرض المباشر
+        if frame_count % 3 == 0:
+            cv2.imwrite(str(output_dir / "live_tmp.jpg"), frame)
+            (output_dir / "live_tmp.jpg").replace(output_dir / "live.jpg")
+####
         shown = frame
         ret, frame = cap.read()
         times.append(time.perf_counter() - loop_start)
