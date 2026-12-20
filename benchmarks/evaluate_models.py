@@ -4,7 +4,6 @@ import os
 #model_path = "yolo26n.pt"
 #model_path = "yolo26n.onnx"
 #model_path = "yolo26n_fp16.onnx"
-#model_path = "yolo26n_fp16.onnx"
 model_path = "yolo26n_int8.onnx"
 
 model = YOLO(model_path)

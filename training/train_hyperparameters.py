@@ -6,7 +6,7 @@ model = YOLO("yolov8n.pt")
 start = time.perf_counter()
 
 results = model.train(data="datasets/data.yaml", epochs=15, imgsz=640, batch=8, workers=0, device=0, 
-                      seed=42, optimizer="AdamW", lr0=0.0005, weight_decay=0.0005, patience=30,
+                      seed=42, optimizer="AdamW", lr0=0.0005, weight_decay=0.0005, patience=30,   #lr
                       hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0,
                      fliplr=0.5, mosaic=1.0, mixup=0.0, cutmix=0.0, copy_paste=0.0, bgr=0.0, augmentations=[], name="E4_1_YOLOv8n")
 

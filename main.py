@@ -1,6 +1,5 @@
 import time
-from collections import defaultdict, deque
-
+from collections import Counter, defaultdict, deque
 
 import argparse
 import sys
@@ -21,6 +20,9 @@ parser.add_argument("--imgsz", type=int, default=640)
 parser.add_argument("--output-dir", default="outputs")#
 parser.add_argument("--save-video", action="store_true")#
 parser.add_argument("--show", action="store_true")##
+parser.add_argument("--min-frames", type=int, default=10)
+parser.add_argument("--roi", type=int, nargs=4, metavar=("X1", "Y1", "X2", "Y2"))
+parser.add_argument("--line", type=int, nargs=4, metavar=("X1", "Y1", "X2", "Y2"))
 args = parser.parse_args()
 
 # نتأكد إن الملفات موجودة
@@ -47,6 +49,23 @@ fps = cap.get(cv2.CAP_PROP_FPS)
 
 print("Size:", W, "x", H)
 print("FPS:", fps)
+
+# نتأكد إن المنطقة جوا حدود الصورة
+if args.roi:
+    rx1, ry1, rx2, ry2 = args.roi
+    if not (0 <= rx1 < rx2 <= W and 0 <= ry1 < ry2 <= H):
+        sys.exit(f"ROI must be inside {W} x {H}")
+    if fps <= 0:
+        sys.exit("Invalid video FPS")
+
+# نتأكد إن الخط جوا حدود الصورة
+if args.line:
+    line_a, line_b = tuple(args.line[:2]), tuple(args.line[2:])
+    for x, y in (line_a, line_b):
+        if not (0 <= x <= W and 0 <= y <= H):
+            sys.exit(f"Line must be inside {W} x {H}")
+    if line_a == line_b:
+        sys.exit("Line points must be different")
 
 # نحمّل الموديل
 model = YOLO(args.model, task="detect")
@@ -81,8 +100,13 @@ csv_writer.writerow(["frame", "track_id", "class", "confidence",
 frame_count = 0
 history = defaultdict(lambda: deque(maxlen=30))  # آخر 30 موقع لكل ID
 times = deque(maxlen=30)                         # زمن آخر 30 صورة
-
-
+seen = defaultdict(int)   # كم صورة ظهر فيها كل ID
+counted = {}              # الـ IDs اللي انعدت
+dwell = defaultdict(int)  # كم صورة ضل كل ID جوا المنطقة
+last_foot = {}            # آخر موقع لقدمين كل ID
+crossed = {}              # الـ IDs اللي قطعت الخط، واتجاه كل واحد
+events = []               # دفتر الأحداث
+inside_roi = set()        # مين جوا المنطقة هسا
 
 def wait_for_key(keys):
     # ننتظر لحد ما المستخدم يكبس زر من المطلوبين
@@ -90,7 +114,29 @@ def wait_for_key(keys):
         key = cv2.waitKey(100) & 0xFF
         if key in [ord(k) for k in keys]:
             return chr(key)
+        
+def side(a, b, p):
+    # على أي جهة من الخط a-b موجودة النقطة p (موجب أو سالب)
+    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
 
+def log_event(event, track_id, name, detail=""):
+    time_s = round((frame_count - 1) / fps, 2) if fps > 0 else ""
+    events.append([frame_count, time_s, event, track_id, name, detail])
+
+
+def get_direction(points):
+    # لسا ما عنا نقاط كافية
+    if len(points) < 10:
+        return ""
+
+    dx = points[-1][0] - points[0][0]   # كم تحرك يمين أو يسار
+    dy = points[-1][1] - points[0][1]   # كم تحرك فوق أو تحت
+
+    if abs(dx) < 15 and abs(dy) < 15:
+        return "still"
+    if abs(dx) > abs(dy):
+        return "right" if dx > 0 else "left"
+    return "down" if dy > 0 else "up"
 
 stop_reason = "finished"
 
@@ -128,6 +174,11 @@ try:
                 track_id = int(box.id.item())
                 name = model.names[int(box.cls.item())]
                 confidence = box.conf.item()
+                seen[track_id] += 1
+                if seen[track_id] >= args.min_frames and track_id not in counted:
+                    counted[track_id] = name
+
+                    log_event("counted", track_id, name)
 
                 csv_writer.writerow([frame_count, track_id, name,
                                      round(confidence, 3), x1, y1, x2, y2])
@@ -143,6 +194,45 @@ try:
                 points = list(history[track_id])
                 for p1, p2 in zip(points, points[1:]):
                     cv2.line(frame, p1, p2, (0, 255, 255), 2)
+                    
+                # الاتجاه تحت الصندوق
+                direction = get_direction(points)
+                cv2.putText(frame, direction, (x1, y2 + 15),
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 0), 2)
+
+                                # قطع الخط
+                if args.line:
+                    foot = ((x1 + x2) // 2, y2)
+                    now = side(line_a, line_b, foot)
+                    if now != 0:
+                        prev = last_foot.get(track_id)
+                        if prev is not None and track_id not in crossed:
+                            changed_side = side(line_a, line_b, prev) * now < 0
+                            within_line = side(prev, foot, line_a) * side(prev, foot, line_b) <= 0
+                            if changed_side and within_line:
+                                crossed[track_id] = "in" if now > 0 else "out"
+                                log_event("line_cross", track_id, name, crossed[track_id])
+                        last_foot[track_id] = foot
+
+                
+                # وقت البقاء جوا المنطقة
+                if args.roi:
+                    foot_x = (x1 + x2) // 2
+                    foot_y = y2
+                    if rx1 <= foot_x <= rx2 and ry1 <= foot_y <= ry2:
+                        dwell[track_id] += 1
+
+                        if track_id not in inside_roi:
+                            inside_roi.add(track_id)
+                            log_event("roi_enter", track_id, name)
+                        
+                        seconds = dwell[track_id] / fps
+                        cv2.putText(frame, f"{seconds:.1f}s", (x1, y2 + 32),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 255), 2)
+                    elif track_id in inside_roi:
+                        inside_roi.remove(track_id)
+                        log_event("roi_exit", track_id, name, f"{dwell[track_id] / fps:.1f}s")
+
 
         # السرعة
         if times:
@@ -151,6 +241,27 @@ try:
                         (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
             print(f"Frame: {frame_count}  FPS: {speed:.1f}  Latency: {latency:.1f} ms")
 
+
+        # نرسم المنطقة
+        if args.roi:
+            cv2.rectangle(frame, (rx1, ry1), (rx2, ry2), (255, 0, 255), 2)
+
+
+        # نرسم الخط وعدد اللي قطعوه
+        if args.line:
+            passed = Counter(d for i, d in crossed.items() if i in counted)
+            cv2.line(frame, line_a, line_b, (0, 165, 255), 3)
+            cv2.putText(frame, f"In: {passed['in']}  Out: {passed['out']}", (10, 90),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 165, 255), 2)
+
+
+                # نكتب العدد على الصورة
+        text = f"Total: {len(counted)}"
+        for class_name, number in Counter(counted.values()).items():
+            text += f"  {class_name}: {number}"
+        cv2.putText(frame, text, (10, 60),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
+        
         if writer is not None:
             writer.write(frame)
 
@@ -182,5 +293,26 @@ finally:
 
 print("Status:", stop_reason)
 print("Total frames:", frame_count)
+print("Unique objects:", len(counted))
+print("Per class:", dict(Counter(counted.values())))
+print("All IDs before filtering:", len(seen))
 
+if args.roi:
+    # بس الـ IDs اللي انعدت، عشان نتجاهل الكشف الغلط
+    in_roi = {i: n for i, n in dwell.items() if i in counted}
+    print("Objects in ROI:", len(in_roi))
+    for i, n in sorted(in_roi.items(), key=lambda x: x[1], reverse=True)[:5]:
+        print(f"  ID {i}: {n / fps:.1f} s")
 
+if args.line:
+    passed = Counter(d for i, d in crossed.items() if i in counted)
+    print("Crossed in:", passed["in"], " Crossed out:", passed["out"])
+
+# نحفظ أحداث الـ IDs اللي انعدت بس
+events = [e for e in events if e[3] in counted]
+with open(output_dir / f"{name_base}_events.csv", "w", newline="") as f:
+    event_writer = csv.writer(f)
+    event_writer.writerow(["frame", "time_s", "event", "track_id", "class", "detail"])
+    event_writer.writerows(events)
+
+print("Events:", dict(Counter(e[2] for e in events)))

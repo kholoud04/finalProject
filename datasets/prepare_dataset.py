@@ -1,6 +1,6 @@
 import json
 import random
-import shutil
+import shutil  #copy for image files
 from collections import defaultdict
 from pathlib import Path
 
@@ -48,14 +48,14 @@ def convert_and_split(coco_json_path, raw_images_dir, out_dir, max_images=2500, 
 
 
 
-
     images_map = {img["id"]: img for img in coco["images"]}
     anns_by_img = defaultdict(list)
     for ann in coco["annotations"]:
-        if ann.get("iscrowd", 0) == 1:
+        if ann.get("iscrowd", 0) == 1:  
             continue
         if ann["category_id"] in cat_id_to_target and ann["bbox"][2] > 0 and ann["bbox"][3] > 0:
             anns_by_img[ann["image_id"]].append(ann)
+
 
     raw_imgs_path = Path(raw_images_dir)
     valid_images = [
@@ -81,7 +81,7 @@ def convert_and_split(coco_json_path, raw_images_dir, out_dir, max_images=2500, 
         "train": set(sequences[:n_train]),
         "val": set(sequences[n_train : n_train + n_val]),
         "test": set(sequences[n_train + n_val :]),
-    }                #Selecting images, assembling them, and splitting them into train, val, and test sets
+    }                
 
     out_path = Path(out_dir)
     for split in ["train", "val", "test"]:

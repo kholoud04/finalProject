@@ -57,7 +57,7 @@ def validate_split(processed_dir: Path, split: str, seen_images):
     for stem in missing_labels:
         errors.append(f"Missing label for image: {stem}")
     for stem in orphan_labels:
-        errors.append(f"Orphan label without image: {stem}.txt") #Configuring error counters and statistics, and logging name errors
+        errors.append(f"Orphan label without image: {stem}.txt") 
 
 
 
@@ -104,7 +104,7 @@ def validate_split(processed_dir: Path, split: str, seen_images):
                 errors.append(f"{lbl_path.name}:{line_no} -> Duplicate annotation")
                 continue
 
-            seen_boxes.add(box_key) #Validating every line and box within .txt files
+            seen_boxes.add(box_key) 
 
 
 

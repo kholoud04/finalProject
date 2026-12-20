@@ -23,8 +23,7 @@ model.export(
     batch=1,
     dynamic=False,
     simplify=False,
-    opset=17,
-    device="cpu"
+    opset=17
 )
 
 

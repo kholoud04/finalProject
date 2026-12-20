@@ -1,4 +1,4 @@
-from scipy.optimize import linear_sum_assignment
+from scipy.optimize import linear_sum_assignment   #Hungarian algorithm
 from detection_algorithms import calculate_iou
 
 import numpy as np

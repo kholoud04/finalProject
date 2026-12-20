@@ -10,7 +10,7 @@ models = ["yolo26n_fp32.onnx", "yolo26n_fp16.onnx", "yolo26n_int8.onnx"]
 for model in models:
 
     options = ort.SessionOptions()
-    options.enable_profiling = True
+    options.enable_profiling = True  #مراقبة وتسجيل تفاصيل تنفيذ العمليات داخل الموديل أثناء تشغيله
 
     session = ort.InferenceSession(
         model,
