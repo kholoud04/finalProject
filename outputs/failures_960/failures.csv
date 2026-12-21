@@ -1,0 +1,73 @@
+case,video,frame,type,class,id_change,auto_cause,my_notes,image
+1,uav0000086_00000_v,16,false_positive,person,,review,,001_false_positive.jpg
+2,uav0000086_00000_v,37,false_positive,person,,review,,002_false_positive.jpg
+3,uav0000086_00000_v,4,false_positive,person,,review,,003_false_positive.jpg
+4,uav0000086_00000_v,68,missed_detection,person,,review,,004_missed_detection.jpg
+5,uav0000086_00000_v,8,missed_detection,person,,occlusion,,005_missed_detection.jpg
+6,uav0000086_00000_v,46,missed_detection,motorcycle,,occlusion,,006_missed_detection.jpg
+7,uav0000086_00000_v,18,inaccurate_box,person,,review,,007_inaccurate_box.jpg
+8,uav0000086_00000_v,63,inaccurate_box,person,,review,,008_inaccurate_box.jpg
+9,uav0000086_00000_v,46,inaccurate_box,person,,review,,009_inaccurate_box.jpg
+10,uav0000086_00000_v,84,identity_error,person,11 -> 74,occlusion,,010_identity_error.jpg
+11,uav0000086_00000_v,25,identity_error,person,15 -> 22,review,,011_identity_error.jpg
+12,uav0000086_00000_v,13,identity_error,person,6 -> 4,review,,012_identity_error.jpg
+13,uav0000117_02622_v,21,false_positive,car,,low light,,013_false_positive.jpg
+14,uav0000117_02622_v,37,false_positive,person,,low light,,014_false_positive.jpg
+15,uav0000117_02622_v,97,false_positive,truck,,wrong class or duplicate,,015_false_positive.jpg
+16,uav0000117_02622_v,77,missed_detection,person,,occlusion + low light,,016_missed_detection.jpg
+17,uav0000117_02622_v,88,missed_detection,person,,occlusion + low light,,017_missed_detection.jpg
+18,uav0000117_02622_v,100,missed_detection,person,,occlusion + low light,,018_missed_detection.jpg
+19,uav0000117_02622_v,36,inaccurate_box,person,,occlusion + low light,,019_inaccurate_box.jpg
+20,uav0000117_02622_v,51,inaccurate_box,person,,occlusion + low light,,020_inaccurate_box.jpg
+21,uav0000117_02622_v,56,inaccurate_box,person,,low light,,021_inaccurate_box.jpg
+22,uav0000117_02622_v,28,identity_error,person,43 -> 102,low light,,022_identity_error.jpg
+23,uav0000117_02622_v,91,identity_error,car,159 -> 274,low light,,023_identity_error.jpg
+24,uav0000117_02622_v,27,identity_error,person,49 -> 98,occlusion + low light,,024_identity_error.jpg
+25,uav0000137_00458_v,83,false_positive,car,,review,,025_false_positive.jpg
+26,uav0000137_00458_v,54,false_positive,motorcycle,,wrong class or duplicate,,026_false_positive.jpg
+27,uav0000137_00458_v,11,false_positive,motorcycle,,wrong class or duplicate,,027_false_positive.jpg
+28,uav0000137_00458_v,24,missed_detection,bicycle,,occlusion,,028_missed_detection.jpg
+29,uav0000137_00458_v,99,missed_detection,person,,review,,029_missed_detection.jpg
+30,uav0000137_00458_v,64,missed_detection,car,,occlusion,,030_missed_detection.jpg
+31,uav0000137_00458_v,85,inaccurate_box,motorcycle,,occlusion,,031_inaccurate_box.jpg
+32,uav0000137_00458_v,75,inaccurate_box,person,,occlusion,,032_inaccurate_box.jpg
+33,uav0000137_00458_v,64,inaccurate_box,car,,occlusion,,033_inaccurate_box.jpg
+34,uav0000137_00458_v,69,identity_error,motorcycle,136 -> 378,occlusion,,034_identity_error.jpg
+35,uav0000137_00458_v,54,identity_error,person,83 -> 72,occlusion,,035_identity_error.jpg
+36,uav0000137_00458_v,40,identity_error,person,72 -> 259,occlusion,,036_identity_error.jpg
+37,uav0000182_00000_v,84,false_positive,car,,review,,037_false_positive.jpg
+38,uav0000182_00000_v,3,false_positive,truck,,wrong class or duplicate,,038_false_positive.jpg
+39,uav0000182_00000_v,85,false_positive,car,,review,,039_false_positive.jpg
+40,uav0000182_00000_v,76,missed_detection,car,,small object + occlusion,,040_missed_detection.jpg
+41,uav0000182_00000_v,51,missed_detection,motorcycle,,small object + occlusion,,041_missed_detection.jpg
+42,uav0000182_00000_v,41,missed_detection,motorcycle,,small object,,042_missed_detection.jpg
+43,uav0000182_00000_v,29,inaccurate_box,car,,small object,,043_inaccurate_box.jpg
+44,uav0000182_00000_v,86,inaccurate_box,car,,small object + occlusion,,044_inaccurate_box.jpg
+45,uav0000182_00000_v,44,inaccurate_box,car,,occlusion,,045_inaccurate_box.jpg
+46,uav0000182_00000_v,53,identity_error,car,3 -> 112,occlusion,,046_identity_error.jpg
+47,uav0000182_00000_v,26,identity_error,car,36 -> 5,review,,047_identity_error.jpg
+48,uav0000182_00000_v,86,identity_error,car,7 -> 192,small object,,048_identity_error.jpg
+49,uav0000268_05773_v,100,false_positive,truck,,wrong class or duplicate,,049_false_positive.jpg
+50,uav0000268_05773_v,12,false_positive,car,,review,,050_false_positive.jpg
+51,uav0000268_05773_v,65,missed_detection,person,,small object + occlusion,,051_missed_detection.jpg
+52,uav0000268_05773_v,78,missed_detection,car,,review,,052_missed_detection.jpg
+53,uav0000268_05773_v,94,missed_detection,car,,occlusion,,053_missed_detection.jpg
+54,uav0000268_05773_v,47,inaccurate_box,car,,occlusion,,054_inaccurate_box.jpg
+55,uav0000305_00000_v,62,false_positive,car,,review,,055_false_positive.jpg
+56,uav0000305_00000_v,85,false_positive,car,,review,,056_false_positive.jpg
+57,uav0000305_00000_v,11,missed_detection,car,,review,,057_missed_detection.jpg
+58,uav0000305_00000_v,62,missed_detection,car,,review,,058_missed_detection.jpg
+59,uav0000305_00000_v,18,missed_detection,car,,review,,059_missed_detection.jpg
+60,uav0000305_00000_v,80,identity_error,car,11 -> 24,occlusion,,060_identity_error.jpg
+61,uav0000339_00001_v,88,false_positive,motorcycle,,wrong class or duplicate,,061_false_positive.jpg
+62,uav0000339_00001_v,65,false_positive,car,,review,,062_false_positive.jpg
+63,uav0000339_00001_v,98,false_positive,truck,,wrong class or duplicate,,063_false_positive.jpg
+64,uav0000339_00001_v,30,missed_detection,car,,occlusion,,064_missed_detection.jpg
+65,uav0000339_00001_v,81,missed_detection,car,,occlusion,,065_missed_detection.jpg
+66,uav0000339_00001_v,31,missed_detection,bicycle,,occlusion,,066_missed_detection.jpg
+67,uav0000339_00001_v,62,inaccurate_box,car,,occlusion,,067_inaccurate_box.jpg
+68,uav0000339_00001_v,22,inaccurate_box,person,,review,,068_inaccurate_box.jpg
+69,uav0000339_00001_v,82,inaccurate_box,person,,occlusion,,069_inaccurate_box.jpg
+70,uav0000339_00001_v,35,identity_error,person,18 -> 43,occlusion,,070_identity_error.jpg
+71,uav0000339_00001_v,37,identity_error,person,13 -> 63,review,,071_identity_error.jpg
+72,uav0000339_00001_v,50,identity_error,person,42 -> 88,review,,072_identity_error.jpg
