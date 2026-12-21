@@ -168,6 +168,11 @@ try:
         latency = (time.perf_counter() - loop_start) * 1000
         frame_count += 1
 
+#######  
+        if frame_count == 1:
+            first_done = time.perf_counter()
+#######
+
         if result.boxes.id is not None:
             for box in result.boxes:
                 x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
@@ -298,6 +303,14 @@ finally:
 
 print("Status:", stop_reason)
 print("Total frames:", frame_count)
+
+#########
+if frame_count > 1:
+    total_time = time.perf_counter() - first_done
+    print(f"Processing time: {total_time:.2f} s")
+    print(f"Throughput: {(frame_count - 1) / total_time:.2f} FPS")
+#########
+
 print("Unique objects:", len(counted))
 print("Per class:", dict(Counter(counted.values())))
 print("All IDs before filtering:", len(seen))
