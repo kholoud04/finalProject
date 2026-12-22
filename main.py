@@ -161,7 +161,8 @@ try:
             conf=args.conf,
             iou=args.iou,
             imgsz=args.imgsz,
-            classes=[0, 1, 2, 3, 5, 7],
+            # classes=[0, 1, 2, 3, 5, 7],
+            classes=[0, 1, 2, 3, 4, 5, 8, 9] if "visdrone" in args.model.lower() else [0, 1, 2, 3, 5, 7],
             verbose=False
         )[0]
 
