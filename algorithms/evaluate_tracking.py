@@ -1,6 +1,6 @@
 from pathlib import Path
 import numpy as np
-from trackeval.metrics import HOTA, CLEAR, Identity
+from trackeval.metrics import HOTA, CLEAR, Identity            #MOTA, ID Switches, Fragmentations     #IDF1 
 
 
 sequences = Path(

@@ -199,9 +199,9 @@ class CustomSORT:
 
         self.next_id = 1
 
-        self.max_age = max_age
-        self.min_hits = min_hits
-        self.iou_threshold = iou_threshold
+        self.max_age = max_age   #	الاحتفاظ بالجسم خلال 30 فريمًا مفقودًا متتاليًا
+        self.min_hits = min_hits  #	اكتشاف الجسم بنجاح 3 مرات على الأقل قبل إظهاره
+        self.iou_threshold = iou_threshold  #	أقل نسبة IoU مسموحة لربط جسمين
 
 
     def update(self, detections):

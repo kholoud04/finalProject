@@ -8,7 +8,13 @@ from pathlib import Path
 import cv2
 from ultralytics import YOLO
 
-import csv#
+import csv
+
+import yaml
+
+#------------+++
+import cProfile
+import pstats
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--source", required=True)
@@ -23,6 +29,9 @@ parser.add_argument("--show", action="store_true")##
 parser.add_argument("--min-frames", type=int, default=10)
 parser.add_argument("--roi", type=int, nargs=4, metavar=("X1", "Y1", "X2", "Y2"))
 parser.add_argument("--line", type=int, nargs=4, metavar=("X1", "Y1", "X2", "Y2"))
+# نقرأ الإعدادات من ملف الكونفق
+with open(Path(__file__).parent / "configs" / "default.yaml", encoding="utf-8") as f:
+    parser.set_defaults(**yaml.safe_load(f))
 args = parser.parse_args()
 
 # نتأكد إن الملفات موجودة
@@ -137,6 +146,11 @@ def get_direction(points):
     if abs(dx) > abs(dy):
         return "right" if dx > 0 else "left"
     return "down" if dy > 0 else "up"
+
+#------------+++
+profiler = cProfile.Profile()
+profiler.enable()      # ابدأ القياس
+#------------+++
 
 stop_reason = "finished"
 
@@ -335,3 +349,32 @@ with open(output_dir / f"{name_base}_events.csv", "w", newline="") as f:
     event_writer.writerows(events)
 
 print("Events:", dict(Counter(e[2] for e in events)))
+
+#---------++++
+profiler.disable()     # وقّف القياس
+stats = pstats.Stats(profiler)
+total = stats.total_tt
+
+# كل خطوة والدوال اللي بتنتمي إلها
+steps = {
+    "Saving results": ["imwrite", "VideoWriter"],
+    "AI detection": ["run_with_iobinding", "InferenceSession"],
+    "Tracking": ["goodFeaturesToTrack", "calcOpticalFlowPyrLK"],
+    "Reading video": ["VideoCapture"],
+    "Drawing": ["<rectangle>", "<putText>", "<line>"],
+}
+step_times = {}
+for step, words in steps.items():
+    step_times[step] = sum(v[2] for k, v in stats.stats.items()
+                           if any(w in k[2] for w in words))
+
+slowest = max(step_times, key=step_times.get)
+step_times["Other (startup + small tasks)"] = total - sum(step_times.values())
+
+report = f"Performance report: {name_base}\nTotal time: {total:.0f} seconds\n\n"
+for step, sec in step_times.items():
+    report += f"{step:<30}{sec:6.1f} s {sec / total * 100:5.0f}%\n"
+report += f"\nSlowest step: {slowest}\n"
+
+print(report)
+(output_dir / f"{name_base}_profile.txt").write_text(report)

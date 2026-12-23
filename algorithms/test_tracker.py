@@ -9,7 +9,7 @@ from custom_tracker import CustomSORT
 
 class TestKalmanFilter(unittest.TestCase):
 
-    def test_initialization(self):
+    def test_initialization(self):  #تأكد أن الصندوق الذي يرجعه Kalman Filter بعد تهيئته يطابق الصندوق الذي أعطيناه إياه
 
         box = [100, 100, 200, 200]
 
@@ -42,7 +42,7 @@ class TestKalmanFilter(unittest.TestCase):
 
 # ================= Association =================
 
-class TestAssociation(unittest.TestCase):
+class TestAssociation(unittest.TestCase):  #IoU وHungarian Assignment
 
     def test_association(self):
 
