@@ -3,7 +3,7 @@ from detection_algorithms import calculate_iou
 
 import numpy as np
 
-
+# Estimating and correcting the object's position
 class KalmanFilter:
 
     def __init__(self, box):
@@ -62,9 +62,9 @@ class KalmanFilter:
 
         S = self.H @ self.P @ self.H.T + self.R
 
-        K = np.linalg.solve(S, self.H @ self.P).T
+        K = np.linalg.solve(S, self.H @ self.P).T   # Kalman Gain
 
-        self.x = self.x + K @ y
+        self.x = self.x + K @ y  #It effectively corrects the body's condition.
 
         I = np.eye(8)
 
@@ -72,10 +72,10 @@ class KalmanFilter:
 
         self.P = A @ self.P @ A.T + K @ self.R @ K.T
 
-        return self.get_box()
+        return self.get_box()   #Body position after correction
 
 
-    def get_box(self):
+    def get_box(self):   #from [cx, cy, w, h]  to  [x1, y1, x2, y2]
 
         cx, cy, w, h = self.x[:4]
 
@@ -90,11 +90,12 @@ class KalmanFilter:
         ])
 
 
-
-def associate_detections(track_boxes, detection_boxes,
+#Determining which detection belongs to which track
+#IoU + Hungarian
+def associate_detections(track_boxes, detection_boxes,   #الصناديق المتوقعة من Kalman     #	الصناديق المكتشفة من YOLO
                          threshold=0.3,
-                         track_classes=None,
-                         detection_classes=None):
+                         track_classes=None,  #	أنواع الأجسام القديمة
+                         detection_classes=None): #أنواع الأجسام المكتشفة
     n_tracks = len(track_boxes)
     n_detections = len(detection_boxes)
 
@@ -152,7 +153,8 @@ def associate_detections(track_boxes, detection_boxes,
     return matches, unmatched_tracks, unmatched_detections
 
 
-
+#Storing information for a single body
+#KalmanFilter
 class Track:
 
     def __init__(self, detection, track_id):
@@ -164,9 +166,9 @@ class Track:
         self.confidence = float(detection[4])
         self.class_id = int(detection[5])
 
-        self.age = 1
-        self.hits = 1
-        self.missed = 0
+        self.age = 1        #عدد الفريمات منذ إنشاء الجسم
+        self.hits = 1       #عدد الاكتشافات الناجحة للجسم
+        self.missed = 0     #عدد الفريمات المتتالية التي فُقد فيها الجسم
 
 
     def predict(self):
@@ -187,7 +189,7 @@ class Track:
         self.missed = 0
 
 
-
+#إدارة جميع الأجسام وتنظيم الخوارزميات السابقة
 class CustomSORT:
 
     def __init__(self, max_age=30,
