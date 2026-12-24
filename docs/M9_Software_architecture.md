@@ -53,3 +53,20 @@ Both versions gave the same results: 72 unique objects, 39 in ROI, 3 in and 5 ou
 - Detection and tracking remain the slowest stage and limit the speed.
 10. Conclusion
 The multithreaded version produced the same results in about 37% less processing time, with a small increase in RAM. The trade-off is a longer delay for each individual frame.
+
+## Performance Profiling
+
+`main.py` uses Python's `cProfile` to create a performance report for each video. Functions are grouped into simple steps to show which one takes the most time.
+
+| Step | Small video (640x320, 240 frames) | Large video (2688x1512, 233 frames) |
+|---|---:|---:|
+| AI detection | **4.9 s** | 9.8 s |
+| Saving results | 1.4 s | **17.7 s** |
+| Tracking | 1.0 s | 4.6 s |
+| Reading video | 0.2 s | 1.6 s |
+
+Times are approximate. Startup and small tasks are not shown.
+
+**Bottleneck:** it depends on the video resolution. AI detection was the slowest step for the small video, and saving results was the slowest for the large one. Frames are saved at their original size, while the model always uses a 640-pixel input.
+
+**Solution:** `main_threaded.py` saves results in a separate thread, so the model does not have to wait for each frame to be saved.
