@@ -52,7 +52,7 @@ def calculate_nms(boxes, scores, threshold=0.5):
     return keep
 
 ##"letterBoxing====================================================================")
-
+##Change the image size
 
 def letterbox(image, new_shape=(640, 640)):
 
@@ -129,6 +129,7 @@ def normalized_to_xyxy(box, W, H):
 
 #Precision / recall==================================================
 
+#Comparing the boxes predicted by the model with the real boxes
 def match_predictions(boxes, scores, ground_truth, threshold=0.5):
 
     indices = np.argsort(-np.array(scores))
@@ -165,7 +166,7 @@ def match_predictions(boxes, scores, ground_truth, threshold=0.5):
 
     return np.array(tp), np.array(fp)
 
-
+#TP FP FN
 def calculate_precision_recall(boxes, scores, ground_truth,
                                threshold=0.5):
 

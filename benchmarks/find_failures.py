@@ -37,6 +37,7 @@ NAMES = {0: "person", 1: "bicycle", 2: "car", 3: "motorcycle", 5: "bus", 7: "tru
 
 
 # ---------- 2. دوال مساعدة ----------
+#حساب التداخل
 def overlap(a, b, over_b=False):
     # IoU بين كل صندوق في a وكل صندوق في b (الصناديق x1, y1, x2, y2)
     # over_b=True: كم نسبة من الصندوق b موجودة جوا a
@@ -48,14 +49,14 @@ def overlap(a, b, over_b=False):
     total = area_b[None, :] if over_b else area_a[:, None] + area_b[None, :] - inter
     return inter / np.maximum(total, 1e-9)
 
-
+#مطابقة الصناديق
 def match(scores, minimum):
     # أفضل توزيع: كل جسم حقيقي مع توقع واحد
     scores = np.where(scores >= minimum, scores, 0)
     rows, cols = linear_sum_assignment(-scores)
     return [(g, p) for g, p in zip(rows, cols) if scores[g, p] > 0]
 
-
+#تخمين سبب الخطأ
 def guess_cause(gt_row, frame_brightness):
     # تخمين أولي للسبب، ولازم تراجعه بعينك
     causes = []

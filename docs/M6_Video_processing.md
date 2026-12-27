@@ -22,12 +22,14 @@ The application is implemented in `main.py` using argparse, OpenCV and Ultralyti
 | `--source` | Input video path | Required |
 | `--model` | Model path | Required |
 | `--tracker` | botsort or bytetrack | botsort |
-| `--conf` | Confidence threshold | 0.4 |
+| `--conf` | Confidence threshold | 0.15 |
 | `--iou` | NMS IoU threshold | 0.5 |
 | `--imgsz` | Inference image size | 640 |
 | `--output-dir` | Output folder | outputs |
 | `--save-video` | Save the annotated video | Off |
 | `--show` | Open the display window | Off |
+
+Default values are read from `configs/default.yaml`; command-line options override them.
 
 **Command used:**
 

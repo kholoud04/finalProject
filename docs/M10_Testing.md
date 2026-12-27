@@ -74,7 +74,7 @@ Settings: ONNX FP16 model, BoT-SORT, image size 640, confidence 0.15.
 ## 6. Software Tests
 | Test | Result |
 |---|---|
-| Critical algorithms (IoU, NMS, Soft-NMS, letterbox, coordinate conversion, precision, recall, AP) | 12 of 12 passed |
+| Critical algorithms (IoU, NMS, Soft-NMS, letterbox, coordinate conversion, precision, recall, AP) | 12 of 13 passed, 1 not run (`test_real_image`) |
 | Tracker (Kalman filter, association, track lifecycle) | 4 of 4 passed |
 | Invalid input (text file renamed to .mp4) | Passed: "Cannot read video" |
 | Frame ordering (long video CSV) | Passed: no frame out of order |

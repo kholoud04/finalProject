@@ -202,14 +202,14 @@ try:
 
                 csv_writer.writerow([frame_count, track_id, name,
                                      round(confidence, 3), x1, y1, x2, y2])
-
+                #تجهيز النص الذي سيظهر على الجسم
                 label = f"{name} ID:{track_id} {confidence:.2f}"
 
                 cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
                 cv2.putText(frame, label, (x1, max(15, y1 - 5)),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
 
-                # المسار
+                # المسار trajectory
                 history[track_id].append(((x1 + x2) // 2, (y1 + y2) // 2))
                 points = list(history[track_id])
                 for p1, p2 in zip(points, points[1:]):

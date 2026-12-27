@@ -53,7 +53,7 @@ Default settings are in `configs/default.yaml`; command-line options override th
 |---|---|
 | Fine-tuned YOLO26n (test set) | 56.76% mAP@50, 38.72% mAP@50-95 |
 | ONNX FP16 vs PyTorch | 1.28x faster, almost the same accuracy |
-| Multithreading (2688x1512 video) | 47.35 s to 30.95 s, same object counts |
+| Multithreading (1344x756 video) | 38.67 s to 24.29 s, same object counts |
 | Image size 640 to 960 | Recall 19.15% to 29.72%, precision 88.32% to 85.95% |
 
 The application uses the pretrained YOLO26n, because the fine-tuned model scored lower on validation data and was weak on aerial video.

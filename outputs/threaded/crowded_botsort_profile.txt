@@ -1,0 +1,11 @@
+Performance report: crowded_botsort
+Total time: 40 seconds
+
+Saving results                   5.1 s    13%
+AI detection                     5.5 s    14%
+Tracking                         4.3 s    11%
+Reading video                    1.3 s     3%
+Drawing                          0.7 s     2%
+Other (startup + small tasks)   23.1 s    58%
+
+Slowest step: AI detection

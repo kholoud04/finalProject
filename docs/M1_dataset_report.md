@@ -1,3 +1,4 @@
+
 # Module 1 — Dataset Engineering
 
 ## 1. Dataset Selection
@@ -23,9 +24,12 @@ The preparation process included:
 
 The dataset was divided using a random seed of 42:
 
-- Training: 1,750 images (70%), containing 8,190 objects.
-- Validation: 375 images (15%), containing 1,737 objects.
-- Testing: 375 images (15%), containing 1,714 objects.
+| Split | Images | Percentage | Annotated objects |
+|---|---:|---:|---:|
+| Training | 1,750 | 70% | 8,190 |
+| Validation | 375 | 15% | 1,737 |
+| Testing | 375 | 15% | 1,714 |
+| Total | 2,500 | 100% | 11,641 |
 
 The total number of annotated objects was 11,641.
 
@@ -35,12 +39,14 @@ A split manifest was generated to record the dataset distribution. Duplicate-ima
 
 The number of annotated objects for each class was:
 
-- Person: 8,882 objects.
-- Car: 1,624 objects.
-- Truck: 345 objects.
-- Bus: 232 objects.
-- Motorcycle: 286 objects.
-- Bicycle: 272 objects.
+| Class | Annotated objects |
+|---|---:|
+| Person | 8,882 |
+| Car | 1,624 |
+| Truck | 345 |
+| Bus | 232 |
+| Motorcycle | 286 |
+| Bicycle | 272 |
 
 A significant class imbalance was observed. The Person class represented approximately 76.3% of all annotations. This imbalance may negatively affect detection performance for minority classes.
 
@@ -48,9 +54,11 @@ A significant class imbalance was observed. The Person class represented approxi
 
 Bounding boxes were categorized according to their area relative to the image area:
 
-- Small objects (below 1%): 5,469 objects (46.98%).
-- Medium objects (1% to below 10%): 3,863 objects (33.18%).
-- Large objects (10% or above): 2,309 objects (19.84%).
+| Object size | Relative area | Objects | Percentage |
+|---|---|---:|---:|
+| Small | Below 1% | 5,469 | 46.98% |
+| Medium | 1% to below 10% | 3,863 | 33.18% |
+| Large | 10% or above | 2,309 | 19.84% |
 
 Almost half of the annotated objects were small, which increases detection difficulty.
 
@@ -74,9 +82,12 @@ A visualization script (`visualize_annotations.py`) was developed to draw ground
 
 A sample of 50 images was prepared for visual review:
 
-- 25 training images.
-- 15 validation images.
-- 10 testing images.
+| Split | Reviewed images |
+|---|---:|
+| Training | 25 |
+| Validation | 15 |
+| Testing | 10 |
+| Total | 50 |
 
 During the visual review, the following issues were observed:
 

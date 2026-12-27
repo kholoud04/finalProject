@@ -1,0 +1,11 @@
+Performance report: visdrone_video_botsort
+Total time: 50 seconds
+
+Saving results                   8.5 s    17%
+AI detection                    11.9 s    24%
+Tracking                         3.2 s     6%
+Reading video                    1.5 s     3%
+Drawing                          0.6 s     1%
+Other (startup + small tasks)   24.5 s    49%
+
+Slowest step: AI detection

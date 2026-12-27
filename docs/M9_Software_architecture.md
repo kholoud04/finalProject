@@ -83,11 +83,11 @@ Both versions gave the same results:
 - The comparison uses a single run of each version, and timing varies between runs.
 - The sequential read-to-saved latency is estimated from its throughput.
 - The threaded version is suited to recorded video. The queue waiting time would be a disadvantage for live use.
-- Detection and tracking remain the slowest stage and limit the speed.
+- The slowest stage depends on the video resolution, as shown in Section 11.
 
 ## 10. Conclusion
 
-The multithreaded version produced the same results in about 37% less processing time, with a small increase in RAM.
+On the 1344 x 756 video, the multithreaded version produced the same results in about 37% less processing time, with a small increase in RAM. It was also faster on the large video, but gave no benefit on the small one.
 
 The trade-off is a longer delay for each individual frame.
 
@@ -105,6 +105,17 @@ Functions are grouped into simple steps to show which one takes the most time.
 | Reading video | 0.2 s | 1.6 s |
 
 Times are approximate. Startup and small tasks are not shown.
+
+### Sequential and Multithreaded Results by Video Size
+
+| Version | Small video (640x320, 240 frames) | Large video (2688x1512, 233 frames) |
+|---|---:|---:|
+| Sequential | **9.62 s** | 47.39 s |
+| Multithreaded | 10.84 s | **29.04 s** |
+| Change | About 13% slower | About 1.6 times faster |
+
+Bold values show the faster version.
+Object counts were the same in both versions. Multithreading helped when saving took a large part of the time. For the small video, saving was already fast, so there was no benefit. These are single runs, so small differences may be normal variation.
 
 ### Bottleneck
 

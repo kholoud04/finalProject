@@ -1,0 +1,11 @@
+Performance report: empty_botsort
+Total time: 21 seconds
+
+Saving results                   1.6 s     7%
+AI detection                     4.7 s    22%
+Tracking                         1.1 s     5%
+Reading video                    0.2 s     1%
+Drawing                          0.1 s     0%
+Other (startup + small tasks)   13.5 s    64%
+
+Slowest step: AI detection

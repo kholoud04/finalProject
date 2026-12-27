@@ -8,6 +8,7 @@ from detection_algorithms import calculate_iou
 
 class TestIoU(unittest.TestCase):
 
+    #تداخل جزئي
     def test_iou(self):
 
         box1 = [100, 100, 200, 200]
@@ -23,14 +24,15 @@ class TestIoU(unittest.TestCase):
         print("My IoU:", my_iou)
         print("Reference IoU:", reference_iou)
 
+            #بتتأكد إن قيمتين متساويتين تقريباً
         self.assertAlmostEqual(my_iou, reference_iou, places=6)
-
+    #تطابق كامل
     def test_identical(self):
         self.assertAlmostEqual(
             calculate_iou([0, 0, 100, 100], [0, 0, 100, 100]),
             1.0
         )
-
+    #عدم وجود تداخل
     def test_no_overlap(self):
         self.assertAlmostEqual(
             calculate_iou([0, 0, 100, 100], [200, 200, 300, 300]),

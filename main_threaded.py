@@ -106,7 +106,7 @@ def get(q):
             pass
     return None
 
-
+#thread 1 +++++++++++ 	قراءة الفريمات وإرسالها للطابور
 # ---------- 3. Thread القراءة ----------
 def reader():
     try:
@@ -119,8 +119,9 @@ def reader():
     except Exception as e:
         errors.append(e)
         stop.set()
+#++++++++
 
-
+#thread 3 ++++++++++++++++++    	الرسم، حفظ الفيديو، حفظ CSV وصور العرض المباشر
 # ---------- 4. Thread الرسم والحفظ ----------
 def writer():
     try:
@@ -164,7 +165,7 @@ def writer():
     finally:
         if video is not None:
             video.release()
-
+#++++++++++++++++
 
 def write_text(frame, text, position, color, size=0.5):
     cv2.putText(frame, text, position, cv2.FONT_HERSHEY_SIMPLEX, size, color, 2)
@@ -270,7 +271,7 @@ start = last = time.perf_counter()
 try:
     reader_thread.start()
     writer_thread.start()
-
+#thread 2 +++++++     الكشف، التتبع، التحليل، العد، الاتجاهات وحساب الأداء
     while True:
         item = get(read_q)
         if item is None:
@@ -305,7 +306,7 @@ try:
 
         if not put(write_q, (frame_count, frame, read_time, objects, texts)):
             break
-
+#++++++++++++
 except KeyboardInterrupt:
     stop_reason = "stopped by Ctrl+C"
 except Exception as e:
